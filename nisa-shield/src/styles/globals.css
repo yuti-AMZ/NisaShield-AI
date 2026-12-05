@@ -1185,6 +1185,106 @@ textarea:focus-visible {
   font-size: 18px !important;
 }
 
+.payment-methods {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0 0;
+  border: 0;
+  padding: 0;
+}
+
+.payment-methods legend {
+  margin-bottom: 9px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.payment-method {
+  position: relative;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.payment-method:hover,
+.payment-method.selected {
+  border-color: var(--sage);
+  background: var(--sage-pale);
+}
+
+.payment-method.selected {
+  box-shadow: 0 0 0 1px var(--sage);
+}
+
+.payment-method input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.payment-method:focus-within {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+.payment-method-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.chapa-icon {
+  background: #e7f2eb;
+  color: #16784a;
+}
+
+.telebirr-icon {
+  background: #e8effb;
+  color: #2363b5;
+}
+
+.payment-method-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.payment-method-copy strong {
+  font-size: 12px;
+}
+
+.payment-method-copy small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.payment-method-check {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: transparent;
+}
+
+.payment-method.selected .payment-method-check {
+  border-color: var(--sage-dark);
+  background: var(--sage-dark);
+  color: #fff;
+}
+
 /* Dashboard */
 .dashboard-shell {
   min-height: 100vh;
@@ -2718,6 +2818,31 @@ textarea:focus-visible {
 :root[data-theme="dark"] .signup-notice {
   background: #293a32;
   color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .payment-methods legend {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .payment-method {
+  border-color: var(--line);
+  background: #202824;
+}
+
+:root[data-theme="dark"] .payment-method:hover,
+:root[data-theme="dark"] .payment-method.selected {
+  border-color: #789681;
+  background: #293a32;
+}
+
+:root[data-theme="dark"] .payment-method-check {
+  border-color: #617168;
+}
+
+:root[data-theme="dark"] .payment-method.selected .payment-method-check {
+  border-color: #9dc1aa;
+  background: #9dc1aa;
+  color: #17231c;
 }
 
 :root[data-theme="dark"] .signup-card {

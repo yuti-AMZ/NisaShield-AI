@@ -22,6 +22,7 @@ import {
   Shield,
   ShieldCheck,
   Sparkles,
+  Smartphone,
   X,
 } from "lucide-react";
 import { PreferenceControls, usePreferences } from "@/lib/preferences";
@@ -76,6 +77,7 @@ export default function DashboardPage() {
   const [sentReports, setSentReports] = useState<string[]>([]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [signupStep, setSignupStep] = useState<"signup" | "payment" | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<"chapa" | "telebirr">("chapa");
   const [hasUsedFreeSearch, setHasUsedFreeSearch] = useState(false);
   const [demoAccess, setDemoAccess] = useState(false);
   const [demoResults, setDemoResults] = useState(false);
@@ -701,19 +703,52 @@ export default function DashboardPage() {
                   <span className="demo-plan-icon"><CheckCircle2 size={18} /></span>
                   <span>
                     <strong>{t("NisaShield access")}</strong>
-                    <small>{t("No payment required")}</small>
+                    <small>{t("Choose a payment method")}</small>
                   </span>
-                  <strong className="demo-plan-price">$0</strong>
+                  <strong className="demo-plan-price">{t("Preview")}</strong>
                 </div>
+                <fieldset className="payment-methods">
+                  <legend>{t("Payment method")}</legend>
+                  <label className={`payment-method${paymentMethod === "chapa" ? " selected" : ""}`}>
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="chapa"
+                      checked={paymentMethod === "chapa"}
+                      onChange={() => setPaymentMethod("chapa")}
+                    />
+                    <span className="payment-method-icon chapa-icon"><CreditCard size={19} /></span>
+                    <span className="payment-method-copy">
+                      <strong>Chapa</strong>
+                      <small>{t("Mobile money and cards")}</small>
+                    </span>
+                    <span className="payment-method-check"><Check size={14} /></span>
+                  </label>
+                  <label className={`payment-method${paymentMethod === "telebirr" ? " selected" : ""}`}>
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="telebirr"
+                      checked={paymentMethod === "telebirr"}
+                      onChange={() => setPaymentMethod("telebirr")}
+                    />
+                    <span className="payment-method-icon telebirr-icon"><Smartphone size={19} /></span>
+                    <span className="payment-method-copy">
+                      <strong>Telebirr</strong>
+                      <small>{t("Mobile money")}</small>
+                    </span>
+                    <span className="payment-method-check"><Check size={14} /></span>
+                  </label>
+                </fieldset>
                 <p className="signup-notice">
-                  {t("This is a payment preview. Nothing will be charged.")}
+                  {t("Payment checkout is not connected yet. Nothing will be charged.")}
                 </p>
                 <button
                   className="button button-dark signup-submit"
                   type="button"
                   onClick={activatePreviewAccess}
                 >
-                  {t("Continue")} <ArrowUpRight size={15} />
+                  {t("Continue with")} {paymentMethod === "chapa" ? "Chapa" : "Telebirr"} <ArrowUpRight size={15} />
                 </button>
                 <button
                   className="signup-dismiss"
