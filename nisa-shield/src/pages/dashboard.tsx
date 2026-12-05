@@ -10,6 +10,7 @@ import {
   CircleAlert,
   Clock3,
   Copy,
+  CreditCard,
   ExternalLink,
   FileText,
   Fingerprint,
@@ -297,6 +298,16 @@ export default function DashboardPage() {
               <Fingerprint size={17} /> {t("Possible matches")}
               {matches.length > 0 && <span className="nav-count">{matches.length}</span>}
             </a>
+            <button
+              className="dashboard-nav-item"
+              type="button"
+              onClick={() => {
+                setSignupStep("payment");
+                setMobileMenuOpen(false);
+              }}
+            >
+              <CreditCard size={17} /> {t("Subscription")}
+            </button>
           </nav>
           <div className="sidebar-bottom">
             <div className="sidebar-privacy">
@@ -682,7 +693,7 @@ export default function DashboardPage() {
                 >
                   <ArrowLeft size={15} /> {t("Back to signup")}
                 </button>
-                <div className="signup-mark"><ShieldCheck size={23} /></div>
+                <div className="signup-mark"><CreditCard size={23} /></div>
                 <p className="eyebrow">{t("SUBSCRIPTION")}</p>
                 <h2 id="signup-title">{t("Subscription")}</h2>
                 <p className="signup-intro">{t("A preview of the payment step. No card details are requested.")}</p>
